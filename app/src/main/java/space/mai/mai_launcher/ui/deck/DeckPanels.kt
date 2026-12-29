@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -58,6 +59,7 @@ import space.mai.mai_launcher.domain.NavInfo
 import space.mai.mai_launcher.domain.NowPlaying
 import space.mai.mai_launcher.domain.TimeLabels
 import space.mai.mai_launcher.domain.Until
+import space.mai.mai_launcher.domain.WidgetLayout
 import space.mai.mai_launcher.ui.SetupItem
 import space.mai.mai_launcher.domain.SignalDigest
 import space.mai.mai_launcher.domain.SignalGroup
@@ -317,7 +319,11 @@ private fun untilLabel(u: Until): String = when (u) {
 
 // ---------------------------------------------------------------- Widgets
 
-/** Ein Android-Widget im Deck-Rahmen; Inhalt kommt über [content]. */
+/**
+ * Ein Android-Widget, nativ wie in jedem Launcher: ohne Mai-Panel, eigener
+ * Hintergrund der App, System-Ecken. Nur im Bearbeiten-Modus zeigt der
+ * Launcher Titel, Umriss und Knöpfe. Inhalt kommt über [content].
+ */
 @Composable
 fun WidgetPanel(
     widget: WidgetSlot,
@@ -327,9 +333,21 @@ fun WidgetPanel(
     onRemove: () -> Unit,
     content: @Composable (WidgetSlot) -> Unit,
 ) {
-    MaiPanel(widget.label, Modifier.fillMaxWidth(), meta = widget.appLabel?.uppercase()) {
-        Spacer(Modifier.height(6.dp))
-        Box(Modifier.fillMaxWidth().height(widget.heightDp.dp)) { content(widget) }
+    val shape = RoundedCornerShape(WidgetLayout.CORNER_DP.dp)
+    Column(Modifier.fillMaxWidth()) {
+        if (editing) {
+            Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                MaiLabel(widget.label, Modifier.weight(1f))
+                widget.appLabel?.let { MaiLabel(it.uppercase(), color = MaiColors.Text3) }
+            }
+        }
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(widget.heightDp.dp)
+                .clip(shape)
+                .then(if (editing) Modifier.glowBorder(shape, MaiColors.Line) else Modifier),
+        ) { content(widget) }
         if (editing) {
             Row(Modifier.fillMaxWidth().padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 EditChip("↑", onUp)

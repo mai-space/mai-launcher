@@ -207,7 +207,7 @@
     <string name="forecast_this_month">this month</string>
     <string name="forecast_next_month">next month</string>
     <string name="settings_forecast">Forecast from Mai apps</string>
-    <string name="settings_forecast_body">Budget, fitness and household on the deck. Read on this phone only, never stored.</string>
+    <string name="settings_forecast_body">Budget, fitness, household and meal prep on the deck. Read on this phone only, never stored.</string>
     <plurals name="forecast_streak">
         <item quantity="one">%d-week streak</item>
         <item quantity="other">%d-week streak</item>
@@ -275,4 +275,9 @@
     <string name="undo_note">Note done</string>
     <string name="settings_assistant">Assistant gesture</string>
     <string name="settings_assistant_body">Choose Mai Launcher as digital assistant: the gesture opens the command line.</string>
+    <string name="forecast_meal_prep">MEAL PREP · TO BUY</string>
+    <plurals name="forecast_conflicts">
+        <item quantity="one">%d MEAL CLASHES WITH INTOLERANCES</item>
+        <item quantity="other">%d MEALS CLASH WITH INTOLERANCES</item>
+    </plurals>
 </resources>

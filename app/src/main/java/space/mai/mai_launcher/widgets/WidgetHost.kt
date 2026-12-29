@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.Bundle
 import android.os.Process
 import android.util.SizeF
+import android.view.ContextThemeWrapper
 import androidx.core.content.edit
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -30,7 +31,8 @@ data class WidgetOption(
 
 /**
  * Bettet Android-Widgets anderer Apps ins Deck ein. Die IDs werden gespeichert
- * (Schlüssel `widgets` – nie umbenennen); die Inhalte zeichnet die jeweilige App.
+ * (Schlüssel `widgets` – nie umbenennen); die Inhalte zeichnet die jeweilige App
+ * in ihrem eigenen Aussehen (kein Mai-Rahmen, System-Theme).
  */
 class WidgetHost(private val context: Context) {
     private val manager = AppWidgetManager.getInstance(context)
@@ -122,9 +124,15 @@ class WidgetHost(private val context: Context) {
 
     fun info(id: Int): AppWidgetProviderInfo? = manager.getAppWidgetInfo(id)
 
+    /**
+     * Widget-Ansicht im System-Theme (hell/dunkel wie das Gerät), nicht im
+     * immer dunklen Launcher-Theme: so sehen die Widgets aus wie in ihrer App
+     * bzw. jedem anderen Launcher. Der Launcher ist nur ein anderer Skin.
+     */
     fun createView(id: Int): AppWidgetHostView? {
         val info = manager.getAppWidgetInfo(id) ?: return null
-        return host.createView(context.applicationContext, id, info)
+        val themed = ContextThemeWrapper(context.applicationContext, android.R.style.Theme_DeviceDefault_DayNight)
+        return host.createView(themed, id, info)
     }
 
     /** Größe in dp an das Widget melden, damit es passend zeichnet. */

@@ -16,7 +16,9 @@ object MaiWidgets {
     val PREFERRED: List<ProviderRef> = listOf(
         ProviderRef("space.mai.mai_stay_in_touch", "space.mai.mai_stay_in_touch.widgets.TodayWidgetProvider"),
         ProviderRef("space.mai.mai_doctor_hub", "space.mai.mai_doctor_hub.widgets.AppointmentWidget"),
-        ProviderRef("space.mai.mai_household", "space.mai.mai_household.widgets.ShoppingWidgetProvider"),
+        // Haushalt kümmert sich um Aufgaben/Müll, Einkauf und Rezepte liegen in Meal Prep.
+        ProviderRef("space.mai.mai_household", "space.mai.mai_household.widgets.ChoresWidgetProvider"),
+        ProviderRef("space.mai.mai_meal_prep", "space.mai.mai_meal_prep.widgets.ShoppingWidgetProvider"),
         ProviderRef("space.mai.mai_fitness", "space.mai.mai_fitness.widgets.NextWorkoutWidgetProvider"),
         ProviderRef("space.mai.mai_budget_planer", "space.mai.mai_budget_planer.widget.BudgetWidgetProvider"),
     )

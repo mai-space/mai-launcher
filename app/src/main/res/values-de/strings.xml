@@ -205,7 +205,7 @@
     <string name="forecast_this_month">diesen Monat</string>
     <string name="forecast_next_month">nächsten Monat</string>
     <string name="settings_forecast">Prognose aus den Mai-Apps</string>
-    <string name="settings_forecast_body">Budget, Fitness und Haushalt auf dem Deck. Nur auf diesem Handy gelesen, nie gespeichert.</string>
+    <string name="settings_forecast_body">Budget, Fitness, Haushalt und Meal Prep auf dem Deck. Nur auf diesem Handy gelesen, nie gespeichert.</string>
     <plurals name="forecast_streak">
         <item quantity="one">%d Woche in Folge</item>
         <item quantity="other">%d Wochen in Folge</item>
@@ -273,4 +273,9 @@
     <string name="undo_note">Notiz erledigt</string>
     <string name="settings_assistant">Assistenten-Geste</string>
     <string name="settings_assistant_body">Mai Launcher als digitalen Assistenten wählen: Die Geste öffnet die Befehlszeile.</string>
+    <string name="forecast_meal_prep">MEAL PREP · EINZUKAUFEN</string>
+    <plurals name="forecast_conflicts">
+        <item quantity="one">%d MAHLZEIT PASST NICHT ZU UNVERTRÄGLICHKEITEN</item>
+        <item quantity="other">%d MAHLZEITEN PASSEN NICHT ZU UNVERTRÄGLICHKEITEN</item>
+    </plurals>
 </resources>

@@ -34,7 +34,7 @@ import space.mai.mai_launcher.ui.rememberAppIcon
 /**
  * Prognose aus den Mai-Apps: Budget (frei je Monat, nächste Fälligkeit),
  * Fitness (Wochenziel, nächstes Training), Haushalt (heute fällig, Müll,
- * Einkauf). Tippen öffnet die jeweilige App.
+ * Einkauf), Meal Prep (Einkauf, nächste Mahlzeit, Unverträglichkeiten). Tippen öffnet die jeweilige App.
  */
 @Composable
 fun ForecastPanel(lines: List<ForecastLine>, apps: Map<String, AppTile>, daysLeftInWeek: Int, onApp: (AppTile) -> Unit) {
@@ -78,6 +78,14 @@ fun ForecastPanel(lines: List<ForecastLine>, apps: Map<String, AppTile>, daysLef
                         if (line.shopping > 0) pluralStringResource(R.plurals.forecast_shopping, line.shopping, line.shopping) else null,
                     ).joinToString(" · ").ifEmpty { null },
                     warning = if (line.overdue > 0) pluralStringResource(R.plurals.forecast_overdue, line.overdue, line.overdue) else null,
+                )
+                is ForecastLine.MealPrep -> ForecastRow(
+                    tile, onApp,
+                    label = stringResource(R.string.forecast_meal_prep),
+                    value = rememberTicking(line.shopping).toString(),
+                    valueColor = MaiColors.Text,
+                    detail = line.mealTitle?.let { t -> listOfNotNull(t, line.mealInDays?.let { inDays(it) }).joinToString(" · ") },
+                    warning = if (line.conflicts > 0) pluralStringResource(R.plurals.forecast_conflicts, line.conflicts, line.conflicts) else null,
                 )
             }
         }

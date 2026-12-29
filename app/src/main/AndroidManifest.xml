@@ -35,6 +35,7 @@
         <provider android:authorities="space.mai.mai_budget_planer.summary" />
         <provider android:authorities="space.mai.mai_fitness.summary" />
         <provider android:authorities="space.mai.mai_household.summary" />
+        <provider android:authorities="space.mai.mai_meal_prep.summary" />
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />

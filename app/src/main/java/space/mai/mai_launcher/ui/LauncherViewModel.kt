@@ -423,6 +423,7 @@ class LauncherViewModel(app: Application) : AndroidViewModel(app) {
             s.budget?.let { Forecast.budget(it, today) },
             s.fitness?.let { Forecast.fitness(it, today) },
             s.household?.let { Forecast.household(it, today) },
+            s.mealPrep?.let { Forecast.mealPrep(it, today) },
         )
     }.stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 

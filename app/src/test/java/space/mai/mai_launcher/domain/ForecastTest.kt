@@ -77,6 +77,28 @@ class ForecastTest {
 
     @Test fun authoritiesAreStable() {
         assertEquals("space.mai.mai_fitness.summary", MaiSummaryApps.authority(MaiSummaryApps.FITNESS))
-        assertEquals(3, MaiSummaryApps.all.size)
+        assertEquals("space.mai.mai_meal_prep.summary", MaiSummaryApps.authority(MaiSummaryApps.MEAL_PREP))
+        assertEquals(4, MaiSummaryApps.all.size)
+    }
+
+    @Test fun mealPrepPicksNextPlannedMealAndCountsConflicts() {
+        val s = MealPrepSummary(
+            shoppingCount = 5,
+            meals = listOf(
+                MealPrepSummary.Meal("2026-11-08", "Gestern"),
+                MealPrepSummary.Meal("2026-11-10", "Linsencurry"),
+                MealPrepSummary.Meal("kaputt", "Ohne Datum"),
+            ),
+            conflicts = 1,
+        )
+        val line = Forecast.mealPrep(s, today)!!
+        assertEquals(5, line.shopping)
+        assertEquals("Linsencurry", line.mealTitle)
+        assertEquals(1, line.mealInDays)
+        assertEquals(1, line.conflicts)
+    }
+
+    @Test fun mealPrepWithoutAnythingIsHidden() {
+        assertNull(Forecast.mealPrep(MealPrepSummary(0, listOf(MealPrepSummary.Meal("2026-11-01", "Alt")), 0), today))
     }
 }

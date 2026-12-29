@@ -365,14 +365,15 @@ be tested against files written by the Dart package).
 
 ## 4. Widget system ("panels")
 
-Three kinds of panels share one frame (accent tick, caps label, meta value)
-so the Deck looks consistent:
+The launcher's own panels share one frame (accent tick, caps label, meta
+value). Android widgets, including those of the Mai apps, keep their native
+look (changed after the Mai apps got profiles and optional sync):
 
 | Kind | Examples | Look |
 |---|---|---|
 | **Native panels** (built in) | Clock, Now playing, Next event, Signals, Battery/storage, Notes, Timer | Fully in our design |
 | **Mai panels** (from the other Mai apps) | Ruf durch: today's call · Fitness: next workout, streak · Doctor Hub: next appointment/medication · Budget: left this month · Household: shopping list count, next bin day | Fully in our design, data from the app |
-| **Android widgets** (any app) | Weather, banking, … | Hosted inside our frame ("bay"); content stays in the app's own look, optional dark tint |
+| **Android widgets** (any app, incl. the Mai apps' own widgets) | Weather, banking, Ruf durch, Haushalt, Meal Prep, … | Native: no Mai frame, the app's own background and the system's rounded corners, system light/dark theme. The launcher is only a different skin around them; title, outline and move/remove buttons appear only in edit mode |
 
 ### Mai panels: how data gets in
 

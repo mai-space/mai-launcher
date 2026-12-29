@@ -11,8 +11,9 @@ class MaiWidgetsTest {
         p("space.mai.mai_household", "widgets.ChoresWidgetProvider"),
         p("space.mai.mai_household", "widgets.ShoppingWidgetProvider"),
         p("space.mai.mai_household", "widgets.MealsWidgetProvider"),
-        p("space.mai.mai_fitness", "widgets.NextWorkoutWidgetProvider"),
-        p("space.mai.mai_stay_in_touch", "widgets.TodayWidgetProvider"),
+        p("space.mai.mai_meal_prep", "widgets.MealsWidgetProvider"),
+        p("space.mai.mai_meal_prep", "widgets.ShoppingWidgetProvider"),
+XX, "widgets.TodayWidgetProvider"),
         p("com.example.weather", "Weather"),
         p("space.mai.mai_launcher", "Self"),
     )
@@ -22,7 +23,8 @@ class MaiWidgetsTest {
         assertEquals(
             listOf(
                 p("space.mai.mai_stay_in_touch", "widgets.TodayWidgetProvider"),
-                p("space.mai.mai_household", "widgets.ShoppingWidgetProvider"),
+                p("space.mai.mai_household", "widgets.ChoresWidgetProvider"),
+                p("space.mai.mai_meal_prep", "widgets.ShoppingWidgetProvider"),
                 p("space.mai.mai_fitness", "widgets.NextWorkoutWidgetProvider"),
             ),
             r,
@@ -31,7 +33,13 @@ class MaiWidgetsTest {
 
     @Test fun skipsAppsAlreadyOnDeckOrSeen() {
         val r = MaiWidgets.pending(installed, setOf("space.mai.mai_fitness"), setOf("space.mai.mai_stay_in_touch"))
-        assertEquals(listOf(p("space.mai.mai_household", "widgets.ShoppingWidgetProvider")), r)
+        assertEquals(
+            listOf(
+                p("space.mai.mai_household", "widgets.ChoresWidgetProvider"),
+                p("space.mai.mai_meal_prep", "widgets.ShoppingWidgetProvider"),
+            ),
+            r,
+        )
     }
 
     @Test fun unknownMaiAppUsesFirstWidgetByClassAndComesLast() {

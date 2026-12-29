@@ -30,7 +30,7 @@ Systemsprache. Paket `space.mai.mai_launcher`, CI-Artefakt `mai-launcher.apk`.
   sonst Systemdialog. Kein Audio, kein Text wird gespeichert.
 - **Signale:** Benachrichtigungs-Übersicht nur im Speicher (`SignalsHub`),
   nichts auf Platte; Text standardmäßig verborgen (`signals_show_text`).
-- **Prognose:** liest die Widget-Stände von Budget, Fitness und Haushalt über
+- **Prognose:** liest die Widget-Stände von Budget, Fitness, Haushalt und Meal Prep über
   deren `SummaryProvider` (`<paket>.summary`, Spalte `json`; die Apps geben
   nur an `space.mai.*` mit gleicher Signatur heraus). Nur im Speicher, nie
   gespeichert oder exportiert; abschaltbar (`mai_forecast`).
@@ -59,7 +59,9 @@ Systemsprache. Paket `space.mai.mai_launcher`, CI-Artefakt `mai-launcher.apk`.
   Panels/Widgets). Suche über die Suchleiste, Benachrichtigungen über ALERTS.
 
 - **Mai-Widgets** (`domain/MaiWidgets.kt`): Paket-Präfix `space.mai.` und die
-  bevorzugten Widget-Klassen der anderen Mai-Apps. Benennt eine App ihre
+  bevorzugten Widget-Klassen der anderen Mai-Apps (Haushalt: Aufgaben,
+  Meal Prep: Einkauf). Gehostete Widgets erscheinen nativ (ohne Mai-Rahmen,
+  System-Theme, `WidgetLayout`); Rahmen/Knöpfe nur im Bearbeiten-Modus. Benennt eine App ihre
   Widget-Klasse um, hier mitziehen (sonst greift nur der Rückfall).
 
 ## Design-System (`design/`)

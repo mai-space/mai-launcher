@@ -59,6 +59,7 @@ import space.mai.mai_launcher.ui.index.IndexState
 import space.mai.mai_launcher.ui.widgets.WidgetChoice
 import space.mai.mai_launcher.ui.widgets.WidgetPickerScreen
 import space.mai.mai_launcher.widgets.WidgetHost
+import space.mai.mai_launcher.domain.WidgetLayout
 
 /** Wurzel: Deck, Index und Widget-Auswahl. */
 @Composable
@@ -121,10 +122,18 @@ fun LauncherApp(vm: LauncherViewModel) {
     val widgets = remember(widgetIds, pendingRemoval) {
         widgetIds.filterNot { it in pendingRemoval }.mapNotNull { id ->
             val info = vm.widgets.info(id) ?: return@mapNotNull null
-            val label = info.loadLabel(vm.getApplication<android.app.Application>().packageManager) ?: ""
-            val dm = vm.getApplication<android.app.Application>().resources.displayMetrics
-            val h = (info.minHeight / dm.density).toInt().coerceIn(72, 360)
-            WidgetSlot(id, label, null, h)
+            val app = vm.getApplication<android.app.Application>()
+            val pm = app.packageManager
+            val label = info.loadLabel(pm) ?: ""
+            val appLabel = runCatching {
+                @Suppress("DEPRECATION")
+                pm.getApplicationLabel(pm.getApplicationInfo(info.provider.packageName, 0)).toString()
+            }.getOrNull()
+            val dm = app.resources.displayMetrics
+            // Höhe wie im Standard-Launcher: Zielzellen der App (Android 12+), sonst Mindesthöhe.
+            val cells = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) info.targetCellHeight else 0
+            val h = WidgetLayout.heightDp(info.minHeight / dm.density, cells)
+            WidgetSlot(id, label, appLabel, h)
         }
     }
 

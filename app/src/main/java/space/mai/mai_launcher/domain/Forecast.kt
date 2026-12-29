@@ -4,7 +4,7 @@ import java.time.LocalDate
 
 /**
  * Prognose-Übersicht aus den Widget-Ständen der anderen Mai-Apps (Budget,
- * Fitness, Haushalt). Reine Logik: die Android-Seite liest die Stände
+ * Fitness, Haushalt, Meal Prep). Reine Logik: die Android-Seite liest die Stände
  * (`MaiSummaries`) und übergibt sie hier als einfache Daten. Nichts davon
  * wird im Launcher gespeichert.
  */
@@ -12,7 +12,8 @@ object MaiSummaryApps {
     const val BUDGET = "space.mai.mai_budget_planer"
     const val FITNESS = "space.mai.mai_fitness"
     const val HOUSEHOLD = "space.mai.mai_household"
-    val all = listOf(BUDGET, FITNESS, HOUSEHOLD)
+    const val MEAL_PREP = "space.mai.mai_meal_prep"
+    val all = listOf(BUDGET, FITNESS, HOUSEHOLD, MEAL_PREP)
 
     /** Authority des SummaryProvider einer App (nie ändern). */
     fun authority(pkg: String) = "$pkg.summary"
@@ -48,6 +49,16 @@ data class HouseholdSummary(
 ) {
     data class Chore(val name: String, val due: String, val mine: Boolean)
     data class Pickup(val day: String, val name: String)
+}
+
+/** Meal Prep: offene Einkäufe, geplante Mahlzeiten, Konflikte mit Unverträglichkeiten. */
+data class MealPrepSummary(
+    val shoppingCount: Int,
+    val meals: List<Meal>,
+    val conflicts: Int,
+) {
+    /** [day] als „yyyy-MM-dd“. */
+    data class Meal(val day: String, val title: String)
 }
 
 /** Eine Zeile im Prognose-Panel. Texte kommen als Schlüssel + Werte, die UI übersetzt. */
@@ -86,6 +97,14 @@ sealed interface ForecastLine {
         val wasteInDays: Int?,
         val shopping: Int,
     ) : ForecastLine { override val packageName = MaiSummaryApps.HOUSEHOLD }
+
+    /** Offene Einkäufe, nächste geplante Mahlzeit ([mealInDays]: 0 = heute), Konflikte. */
+    data class MealPrep(
+        val shopping: Int,
+        val mealTitle: String?,
+        val mealInDays: Int?,
+        val conflicts: Int,
+    ) : ForecastLine { override val packageName = MaiSummaryApps.MEAL_PREP }
 }
 
 object Forecast {
@@ -124,6 +143,19 @@ object Forecast {
             wasteName = waste?.first?.name,
             wasteInDays = waste?.let { (it.second.toEpochDay() - today.toEpochDay()).toInt() },
             shopping = s.shoppingCount,
+        )
+    }
+
+    fun mealPrep(s: MealPrepSummary, today: LocalDate): ForecastLine.MealPrep? {
+        val next = s.meals.mapNotNull { m -> parseDay(m.day)?.let { m to it } }
+            .filter { !it.second.isBefore(today) }
+            .minByOrNull { it.second }
+        if (s.shoppingCount <= 0 && next == null && s.conflicts <= 0) return null
+        return ForecastLine.MealPrep(
+            shopping = s.shoppingCount.coerceAtLeast(0),
+            mealTitle = next?.first?.title,
+            mealInDays = next?.let { (it.second.toEpochDay() - today.toEpochDay()).toInt() },
+            conflicts = s.conflicts.coerceAtLeast(0),
         )
     }
 

@@ -10,12 +10,14 @@ import space.mai.mai_launcher.domain.BudgetSummary
 import space.mai.mai_launcher.domain.FitnessSummary
 import space.mai.mai_launcher.domain.HouseholdSummary
 import space.mai.mai_launcher.domain.MaiSummaryApps
+import space.mai.mai_launcher.domain.MealPrepSummary
 
 /** Gelesene Stände; null = App fehlt, kein Zugriff (andere Signatur) oder noch kein Stand. */
 data class MaiSummaries(
     val budget: BudgetSummary? = null,
     val fitness: FitnessSummary? = null,
     val household: HouseholdSummary? = null,
+    val mealPrep: MealPrepSummary? = null,
 )
 
 /**
@@ -30,6 +32,7 @@ class MaiSummaryReader(private val context: Context) {
             budget = json(MaiSummaryApps.BUDGET)?.let(::budget),
             fitness = json(MaiSummaryApps.FITNESS)?.let(::fitness),
             household = json(MaiSummaryApps.HOUSEHOLD)?.let(::household),
+            mealPrep = json(MaiSummaryApps.MEAL_PREP)?.let(::mealPrep),
         )
     }
 
@@ -73,6 +76,15 @@ class MaiSummaryReader(private val context: Context) {
             HouseholdSummary.Pickup(p.str("day") ?: return@mapNotNull null, p.str("name") ?: return@mapNotNull null)
         },
         shoppingCount = o.optInt("shoppingCount", 0),
+    )
+
+    /** `conflicts` tolerant: Zahl oder Liste der betroffenen Mahlzeiten. */
+    private fun mealPrep(o: JSONObject) = MealPrepSummary(
+        shoppingCount = o.optInt("shoppingCount", o.optJSONArray("shopping")?.length() ?: 0),
+        meals = o.optJSONArray("meals").objects().mapNotNull { m ->
+            MealPrepSummary.Meal(m.str("day") ?: return@mapNotNull null, m.str("title") ?: return@mapNotNull null)
+        },
+        conflicts = o.optJSONArray("conflicts")?.length() ?: o.optInt("conflicts", 0),
     )
 
     /** optString liefert für null den Text „null“ – darum selbst prüfen. */
