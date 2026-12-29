@@ -13,7 +13,8 @@ class MaiWidgetsTest {
         p("space.mai.mai_household", "widgets.MealsWidgetProvider"),
         p("space.mai.mai_meal_prep", "widgets.MealsWidgetProvider"),
         p("space.mai.mai_meal_prep", "widgets.ShoppingWidgetProvider"),
-XX, "widgets.TodayWidgetProvider"),
+        p("space.mai.mai_fitness", "widgets.NextWorkoutWidgetProvider"),
+        p("space.mai.mai_stay_in_touch", "widgets.TodayWidgetProvider"),
         p("com.example.weather", "Weather"),
         p("space.mai.mai_launcher", "Self"),
     )
